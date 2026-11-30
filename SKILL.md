@@ -26,6 +26,14 @@ That address is the one thing here you may hold on to. Everything the document
 *contains* changes. Read it once at the start of a session and keep it for that
 session; read it again when `surface_expires_at` passes, and on any 404.
 
+**If that host hangs, use `https://afsfs.ru.anrealm.net`.** Some networks do not
+refuse connections to `afsfs.anrealm.net`, they stall them: the request goes
+out, a few kilobytes come back, and then nothing — no error, no reset. The same
+service, with the same API and the same accounts, is also reachable at
+`https://afsfs.ru.anrealm.net`. If discovery or any call gets no response for
+about ten seconds, switch to that host for the rest of the session: discovery
+returns relative paths, so everything else stays the same.
+
 **Send a User-Agent of your own.** The edge in front of afsfs is Cloudflare, and
 one client signature is on its banned list: the default `Python-urllib/*`. You
 get a `403` carrying `error code: 1010` in the body and nothing else — on
